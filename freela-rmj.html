@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Freela RMJ — Vagas nas 7 cidades da Região Metropolitana de Jundiaí</title>
+<meta name="description" content="Quadro de vagas de freelance, diária, temporário e CLT em Jarinu, Jundiaí, Itupeva, Louveira, Cabreúva, Várzea Paulista e Campo Limpo Paulista." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#eef2f0; --surface:#ffffff; --surface2:#f4f8f6;
+    --ink:#12211a; --muted:#54655d; --line:#d8e2dc;
+    --brand:#0a6b38; --brand-dark:#07522b; --brand-soft:#e2f2e7;
+    --amber:#b97a00; --amber-bg:#fff3d6; --amber-line:#f0c75e;
+    --wa:#128c4a; --wa-dark:#0d743d;
+    --chip:#ffffff; --shadow:0 1px 2px rgba(18,33,26,.06),0 8px 24px -18px rgba(18,33,26,.35);
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1512; --surface:#16211c; --surface2:#1b2922;
+      --ink:#ecf4ef; --muted:#a7bab0; --line:#2a3a32;
+      --brand:#3ecf7c; --brand-dark:#3ecf7c; --brand-soft:#173527;
+      --amber:#ffc84d; --amber-bg:#33270c; --amber-line:#8a6a1c;
+      --wa:#1faa59; --wa-dark:#1faa59;
+      --chip:#16211c; --shadow:0 1px 2px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px; line-height:1.5;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  h1,h2,h3{font-family:"Archivo",system-ui,sans-serif; line-height:1.12; margin:0}
+  a{color:inherit}
+  button,select,input{font:inherit; min-height:44px}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 16px}
+
+  /* ---------- topo ---------- */
+  .hero{background:linear-gradient(160deg,#07522b 0%,#0a6b38 58%,#0d7d45 100%); color:#fff}
+  @media (prefers-color-scheme: dark){ .hero{background:linear-gradient(160deg,#062d1a,#0a4a29 60%,#0c5a32)} }
+  .hero .wrap{padding-top:28px; padding-bottom:22px}
+  .hero .kicker{font-family:"Archivo",sans-serif; font-weight:800; letter-spacing:.14em; font-size:.78rem; text-transform:uppercase; color:#ffd75e; margin:0 0 8px}
+  .hero h1{font-size:clamp(1.7rem,5.4vw,2.7rem); font-weight:900; max-width:22ch}
+  .hero p.lead{margin:10px 0 0; max-width:62ch; color:#e6f4ec; font-size:1.02rem}
+  .stats{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+  .stat{background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.28); border-radius:12px; padding:8px 14px; min-width:104px}
+  .stat b{display:block; font-family:"Archivo",sans-serif; font-size:1.35rem; font-weight:900; line-height:1.1}
+  .stat span{font-size:.82rem; color:#d9eee2}
+  .updated{margin-top:14px; font-size:.9rem; color:#d9eee2}
+  .updated b{color:#fff}
+
+  /* ---------- filtros ---------- */
+  .filters{position:sticky; top:0; z-index:20; background:var(--bg); border-bottom:1px solid var(--line); padding:12px 0 10px}
+  .search-row{display:flex; gap:10px; flex-wrap:wrap}
+  .search-box{flex:1 1 240px; position:relative}
+  .search-box svg{position:absolute; left:12px; top:50%; transform:translateY(-50%); width:19px; height:19px; color:var(--muted); pointer-events:none}
+  .search-box input{
+    width:100%; padding:11px 14px 11px 40px; border:1.5px solid var(--line); border-radius:12px;
+    background:var(--surface); color:var(--ink); font-size:1rem;
+  }
+  .search-box input:focus{outline:2px solid var(--brand); outline-offset:1px; border-color:var(--brand)}
+  select{
+    padding:11px 36px 11px 12px; border:1.5px solid var(--line); border-radius:12px;
+    background:var(--surface); color:var(--ink); font-weight:600; cursor:pointer; max-width:100%;
+  }
+  select:focus{outline:2px solid var(--brand); outline-offset:1px}
+  .city-chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .chip{
+    border:1.5px solid var(--line); background:var(--chip); color:var(--ink);
+    border-radius:999px; padding:8px 14px; font-weight:700; font-size:.92rem; cursor:pointer;
+    display:inline-flex; align-items:center; gap:7px; min-height:40px;
+  }
+  .chip .n{font-size:.78rem; font-weight:800; background:var(--brand-soft); color:var(--brand-dark); border-radius:999px; padding:1px 8px}
+  .chip[aria-pressed="true"]{background:var(--brand); border-color:var(--brand); color:#fff}
+  .chip[aria-pressed="true"] .n{background:rgba(255,255,255,.25); color:#fff}
+  .chip:focus-visible,.btn:focus-visible{outline:3px solid var(--amber-line); outline-offset:2px}
+  .filter-row2{display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; align-items:center}
+  .filter-row2 label{font-size:.86rem; font-weight:700; color:var(--muted); display:flex; flex-direction:column; gap:4px}
+  .freela-toggle{
+    margin-left:auto; border:1.5px solid var(--amber-line); background:var(--amber-bg); color:var(--amber);
+    border-radius:999px; padding:9px 16px; font-weight:800; cursor:pointer; min-height:44px;
+  }
+  .freela-toggle[aria-pressed="true"]{background:#f5b301; border-color:#f5b301; color:#3a2a00}
+
+  /* ---------- lista ---------- */
+  main .wrap{padding-top:18px; padding-bottom:8px}
+  .result-line{display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 14px; margin-bottom:14px}
+  .result-line h2{font-size:1.3rem; font-weight:800}
+  .result-line p{margin:0; color:var(--muted); font-size:.94rem}
+  .grid{display:grid; grid-template-columns:1fr; gap:14px}
+  @media (min-width:720px){ .grid{grid-template-columns:1fr 1fr} }
+  @media (min-width:1080px){ .grid{grid-template-columns:1fr 1fr 1fr} }
+
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:16px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:8px;
+  }
+  .card.is-freela{border:2px solid var(--amber-line)}
+  .badges{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+  .badge{font-size:.74rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; border-radius:6px; padding:3px 8px}
+  .badge.freela{background:#f5b301; color:#3a2a00}
+  .badge.clt{background:var(--brand-soft); color:var(--brand-dark)}
+  .badge.temp{background:#e3ecfb; color:#1d4f9c}
+  .badge.reserva{background:#efe6fb; color:#5b369e}
+  @media (prefers-color-scheme: dark){
+    .badge.temp{background:#1c2f4d; color:#9cc2ff}
+    .badge.reserva{background:#2e2148; color:#c9aef5}
+  }
+  .badge.cat{background:var(--surface2); color:var(--muted); border:1px solid var(--line); text-transform:none; letter-spacing:0; font-size:.8rem}
+  .card h3{font-size:1.12rem; font-weight:800}
+  .company{color:var(--muted); font-weight:600; font-size:.94rem; margin-top:-4px}
+  .meta{display:flex; flex-wrap:wrap; gap:4px 16px; font-size:.92rem; color:var(--muted)}
+  .meta .city{color:var(--ink); font-weight:700}
+  .meta svg{width:15px; height:15px; vertical-align:-2px; margin-right:4px}
+  .salary{font-family:"Archivo",sans-serif; font-weight:800; font-size:1.06rem; color:var(--brand-dark)}
+  .desc{margin:0; color:var(--ink); font-size:.95rem}
+  .actions{margin-top:auto; padding-top:10px; display:flex; flex-direction:column; gap:8px}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    min-height:46px; padding:10px 16px; border-radius:12px; font-weight:800; font-size:.96rem;
+    text-decoration:none; text-align:center; border:1.5px solid transparent; cursor:pointer; width:100%;
+  }
+  .btn svg{width:18px; height:18px; flex:none}
+  .btn-original{background:var(--brand); color:#fff}
+  .btn-original:hover{background:var(--brand-dark)}
+  @media (prefers-color-scheme: dark){ .btn-original{color:#06230f} .btn-original:hover{color:#06230f} }
+  .btn-wa{background:var(--wa); color:#fff}
+  .btn-wa:hover{background:var(--wa-dark)}
+  .btn-mail{background:var(--surface2); color:var(--ink); border-color:var(--line)}
+  .via-link{font-size:.88rem; color:var(--muted); text-align:center; margin:0}
+  .phone-note{font-size:.88rem; color:var(--muted); text-align:center; margin:0}
+
+  .empty{
+    background:var(--surface); border:1.5px dashed var(--line); border-radius:var(--radius);
+    padding:34px 20px; text-align:center;
+  }
+  .empty h3{font-size:1.15rem; margin-bottom:6px}
+  .empty p{color:var(--muted); margin:0 auto 16px; max-width:44ch}
+  .empty .btn{width:auto; padding-left:22px; padding-right:22px}
+
+  /* ---------- fontes oficiais / aviso ---------- */
+  .sources{margin-top:30px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow)}
+  .sources h2{font-size:1.25rem; font-weight:800; margin-bottom:4px}
+  .sources > p{color:var(--muted); margin:0 0 16px}
+  .source-grid{display:grid; grid-template-columns:1fr; gap:14px}
+  @media (min-width:720px){ .source-grid{grid-template-columns:1fr 1fr} }
+  .source{border:1px solid var(--line); border-radius:12px; padding:16px; background:var(--surface2)}
+  .source h3{font-size:1.05rem; font-weight:800; margin-bottom:6px}
+  .source p{margin:0 0 12px; font-size:.95rem; color:var(--ink)}
+  .source .btn{width:auto}
+  .notice{
+    margin-top:18px; border:1.5px solid var(--amber-line); background:var(--amber-bg);
+    border-radius:var(--radius); padding:16px 18px; font-size:.95rem;
+  }
+  .notice b{color:var(--amber)}
+  footer{padding:26px 0 34px; color:var(--muted); font-size:.9rem; text-align:center}
+  footer p{margin:4px 0}
+  .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Freela RMJ</p>
+    <h1>Vagas nas 7 cidades da Região Metropolitana de Jundiaí</h1>
+    <p class="lead">Freelance, diária, temporário e CLT em Jarinu, Jundiaí, Itupeva, Louveira, Cabreúva, Várzea Paulista e Campo Limpo Paulista — com link da postagem original e telefone quando é público.</p>
+    <div class="stats" aria-label="Resumo do quadro">
+      <div class="stat"><b>51</b><span>vagas no quadro</span></div>
+      <div class="stat"><b>7</b><span>cidades da RMJ</span></div>
+      <div class="stat"><b>3</b><span>freelas / diárias</span></div>
+      <div class="stat"><b>11</b><span>com telefone público</span></div>
+    </div>
+    <p class="updated">Última atualização: <b>28 de dezembro de 2026</b> · vagas de dezembro/2026, conferidas na fonte pública</p>
+  </div>
+</header>
+
+<section class="filters" aria-label="Filtros de vagas">
+  <div class="wrap">
+    <div class="search-row">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <label class="sr-only" for="busca">Buscar vaga, empresa ou palavra-chave</label>
+        <input id="busca" type="search" placeholder="Buscar: pedreiro, motorista, limpeza…" autocomplete="off" />
+      </div>
+    </div>
+    <div class="city-chips" id="cityChips" role="group" aria-label="Filtrar por cidade"></div>
+    <div class="filter-row2">
+      <label>Categoria
+        <select id="catSelect">
+          <option value="">Todas as categorias</option>
+          <option value="rocada">Roçada / jardinagem</option>
+          <option value="entregas">Entregas / logística</option>
+          <option value="limpeza">Diarista / limpeza</option>
+          <option value="pedreiro">Pedreiro / ajudante</option>
+          <option value="garcom">Garçom / eventos</option>
+          <option value="motorista">Motorista</option>
+          <option value="servicos">Serviços gerais</option>
+          <option value="outros">Outros</option>
+        </select>
+      </label>
+      <label>Tipo
+        <select id="typeSelect">
+          <option value="">Todos os tipos</option>
+          <option value="FREELA">Freela / diária</option>
+          <option value="CLT">CLT</option>
+          <option value="Temporário">Temporário</option>
+          <option value="Cadastro reserva">Cadastro reserva</option>
+        </select>
+      </label>
+      <label>Ordenar
+        <select id="sortSelect">
+          <option value="recentes">Mais recentes primeiro</option>
+          <option value="cidade">Por cidade (A–Z)</option>
+          <option value="freela">Freelas primeiro</option>
+        </select>
+      </label>
+      <button type="button" class="freela-toggle" id="freelaToggle" aria-pressed="false">Só freela / diária</button>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+    <div class="result-line">
+      <h2 id="resultTitle">Todas as vagas</h2>
+      <p id="resultCount" aria-live="polite"></p>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>
+      <h3>Nenhuma vaga com esses filtros</h3>
+      <p>Tente outra cidade ou categoria — ou limpe os filtros para ver o quadro completo.</p>
+      <button type="button" class="btn btn-original" id="clearFilters">Limpar filtros</button>
+    </div>
+
+    <section class="sources" aria-labelledby="fontesTitulo">
+      <h2 id="fontesTitulo">Onde buscar mais vagas (fontes oficiais)</h2>
+      <p>Além deste quadro, vale conferir os canais oficiais da região — é onde as empresas da RMJ mais anunciam.</p>
+      <div class="source-grid">
+        <article class="source">
+          <h3>Portal Jundiaí Empreendedora</h3>
+          <p>Portal oficial da Prefeitura de Jundiaí: eram <b>1.591 vagas em 303 anúncios</b> em 21/12/2026, com cadastro gratuito do currículo.</p>
+          <a class="btn btn-original" href="https://negocios.jundiai.sp.gov.br" target="_blank" rel="noopener noreferrer">Abrir o portal oficial</a>
+        </article>
+        <article class="source">
+          <h3>PAT de Campo Limpo Paulista</h3>
+          <p>Posto de Atendimento ao Trabalhador: Av. Alfried Krupp, 1025, Jardim América. Seg. a sex., 8h–12h e 13h–16h. Telefone: <a href="tel:+551148122941"><b>(11) 4812-2941</b></a>.</p>
+          <a class="btn btn-original" href="https://www.campolimpopaulista.sp.gov.br/vagas-de-emprego-pat" target="_blank" rel="noopener noreferrer">Ver vagas do PAT</a>
+        </article>
+      </div>
+    </section>
+
+    <div class="notice" role="note">
+      <b>Antes de se candidatar:</b> as vagas deste quadro vêm de fontes públicas (sites de emprego, LinkedIn e plataformas) e foram conferidas em 28/12/2026. Confirme sempre no link original se a vaga continua aberta — ela pode já ter sido preenchida. Nunca pague nada para se candidatar: vaga séria não cobra taxa do candidato.
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Freela RMJ</b> — quadro de vagas das 7 cidades da Região Metropolitana de Jundiaí.</p>
+    <p>Jarinu · Jundiaí · Itupeva · Louveira · Cabreúva · Várzea Paulista · Campo Limpo Paulista</p>
+  </div>
+</footer>
+
+<script>
+var JOBS = [
+/* ---------- JARINU ---------- */
+{t:"Auxiliar de Limpeza",e:"Grupo GPS / Graber",c:"Jarinu",city:"Jarinu",cat:"Limpeza",catKey:"limpeza",type:"CLT",
+ sal:"R$ 1.837,40 + VA R$ 151,91 + 20% de insalubridade",
+ desc:"Refeição no local e fretado. Turnos 06:00–14:20 ou 14:00–22:20. São 4 vagas. O fretado passa em Jarinu, Campo Limpo Paulista e Várzea Paulista.",
+ date:"06/12/2026",d:"2026-12-06",phone:"(19) 99975-8339",phoneNote:"Recrutadora Juliana",
+ link:"https://employed.com.br/vagas/campo-limpo-paulista/operacional/auxiliar-de-limpeza-311/926824/"},
+{t:"Auxiliar de Produção",e:"Natural One",c:"Jarinu",city:"Jarinu",cat:"Serviços gerais",catKey:"servicos",type:"CLT",
+ sal:"A partir de R$ 2.250,00 + benefícios",
+ desc:"Separação e descarte de frutas e limpeza da linha de produção com lavadoras de alta pressão. Escala 2x2.",
+ date:"13/12/2026",d:"2026-12-13",
+ link:"https://www.trabalhabrasil.com.br/vagas-de-emprego-em-jarinu-sp/auxiliar-de-producao/13814959"},
+
+/* ---------- LOUVEIRA ---------- */
+{t:"Auxiliar de Serviços Gerais",e:"",c:"Louveira",city:"Louveira",cat:"Limpeza / serviços gerais",catKey:"limpeza",type:"CLT",
+ sal:"R$ 2.294,44 + 40% de insalubridade",
+ desc:"Seg. a sex., 08h–17h48, cesta básica + VA. Av. Paulo Prado, 74 – Jardim São Francisco.",
+ date:"10/12/2026",d:"2026-12-10",
+ link:"https://employed.com.br/vagas/louveira/operacional/auxiliar-de-servicos-gerais-727/973743/"},
+{t:"Auxiliar de Limpeza III (temporário, noturno)",e:"Grupo SRM",c:"Louveira",city:"Louveira",cat:"Limpeza",catKey:"limpeza",type:"Temporário",
+ sal:"R$ 2.039,61 + insalubridade, VT, VR R$ 28/dia, VA R$ 180/mês",
+ desc:"Ter. a sex., 10h–19h48, e sáb., 08h–17h.",
+ date:"17/12/2026",d:"2026-12-17",
+ link:"https://jobs.empregossaopaulo.com.br/vaga/auxiliar-de-limpeza-iii/"},
+{t:"Auxiliar de Serviços Gerais (Limpeza)",e:"Prime",c:"Louveira",city:"Louveira",cat:"Limpeza",catKey:"limpeza",type:"CLT",
+ sal:"Insalubridade de R$ 320,24 + benefícios",
+ desc:"Turno 07:00–16:24. Refeição no local, VT, VA e convênio médico/odonto.",
+ date:"18/12/2026",d:"2026-12-18",
+ link:"https://www.netvagas.com.br/empresa/anuncios/a2759068/auxiliar-de-servicos-gerais-limpeza/?utm_id=whatjobs&utm_campaign=whatjobs&utm_source=whatjobs&utm_medium=referral"},
+{t:"Auxiliar de Logística (diarista/eventual)",e:"",c:"Louveira",city:"Louveira",cat:"Entregas / logística",catKey:"entregas",type:"FREELA",sub:"diária",
+ sal:"Diária diurna R$ 100,00 + VT R$ 12,00 · noturna R$ 120,00 + VT R$ 12,00",
+ desc:"Preparar e organizar mercadorias, receber, conferir e armazenar. Trabalho por diária, conforme a demanda.",
+ date:"06/12/2026",d:"2026-12-06",
+ link:"https://employed.com.br/vagas/louveira/logistica/auxiliar-de-logistica-paulinia-sp/927499/"},
+
+/* ---------- ITUPEVA ---------- */
+{t:"Ajudante de Pedreiro",e:"Viva Empregos",c:"Itupeva",city:"Itupeva",cat:"Pedreiro / ajudante",catKey:"pedreiro",type:"CLT",
+ sal:"",
+ desc:"Auxiliar pedreiros e operadores, carga/descarga de materiais, preparar massa e concreto, limpeza do canteiro, escavação e fundações.",
+ date:"07/12/2026",d:"2026-12-07",
+ link:"https://employed.com.br/vagas/itupeva/construcao/ajudante-de-pedreiro-34/941188/"},
+{t:"Motorista (CNH D)",e:"Nacional RH",c:"Itupeva (Santa Júlia)",city:"Itupeva",cat:"Motorista / entregas",catKey:"motorista",type:"CLT",
+ sal:"R$ 2.900,00 + VT + VR",
+ desc:"Seg. a sex., 07h30–17h. Exige CNH D e experiência comprovada.",
+ date:"11/12/2026",d:"2026-12-11",
+ link:"https://employed.com.br/vagas/itupeva/logistica/motorista-cnh-d-2/979604/"},
+{t:"Motorista de Caminhão",e:"Cantu Inc",c:"Itupeva",city:"Itupeva",cat:"Motorista / entregas",catKey:"motorista",type:"CLT",
+ sal:"",
+ desc:"Entregas na região, conferência de carga e notas fiscais e conservação do caminhão. Exige CNH C ou superior.",
+ date:"18/12/2026",d:"2026-12-18",
+ link:"https://employed.com.br/vagas/itupeva/logistica/motorista-de-caminhao-81/1018188/"},
+{t:"Motorista Categoria D",e:"Essentia Business",c:"Itupeva",city:"Itupeva",cat:"Motorista / entregas",catKey:"motorista",type:"CLT",
+ sal:"R$ 2.956,91",
+ desc:"Seg. a sex., 06:00–15:00. Exige CNH D e curso MOPP atualizado.",
+ date:"08/12/2026",d:"2026-12-08",
+ link:"https://www.jobbol.com.br/vaga/226640-motorista-categoria-d"},
+{t:"Ajudante Geral (Montagem/Produção)",e:"Viva Empregos",c:"Itupeva",city:"Itupeva",cat:"Serviços gerais",catKey:"servicos",type:"CLT",
+ sal:"Prêmio assiduidade de R$ 212,00",
+ desc:"Auxílio na montagem de estruturas e equipamentos. VT e refeição no local.",
+ date:"11/12/2026",d:"2026-12-11",
+ link:"https://employed.com.br/vagas/itupeva/operacional/ajudante-geral-montagem-producao-5/982138/"},
+
+/* ---------- CABREÚVA ---------- */
+{t:"Auxiliar de Serviços Gerais",e:"Grupo GPS (Zaraplst)",c:"Cabreúva",city:"Cabreúva",cat:"Limpeza / serviços gerais",catKey:"limpeza",type:"CLT",
+ sal:"R$ 1.837,40 + VA R$ 151,91 + prêmio assiduidade R$ 315,00",
+ desc:"Refeição no local, VT, escala 6x1.",
+ date:"06/12/2026",d:"2026-12-06",phone:"(11) 99015-4623",phoneNote:"WhatsApp do Grupo GPS",
+ link:"https://employed.com.br/vagas/cabreuva/operacional/auxiliar-de-servicos-gerais-511/932663/"},
+{t:"Auxiliar de Serviços Gerais I",e:"Brasanitas",c:"Cabreúva",city:"Cabreúva",cat:"Limpeza",catKey:"limpeza",type:"CLT",
+ sal:"R$ 2.148,97 + VA R$ 151,91 + cesta assiduidade R$ 315,00",
+ desc:"Escala 5x2, 08h–17h48, refeição no local e fretado.",
+ date:"07/12/2026",d:"2026-12-07",
+ link:"https://employed.com.br/vagas/cabreuva/operacional/aux-servicos-gerais-i-5/943464/"},
+{t:"Auxiliar de Serviços Gerais",e:"Sodexo",c:"Cabreúva",city:"Cabreúva",cat:"Limpeza",catKey:"limpeza",type:"CLT",
+ sal:"",
+ desc:"Limpeza, auxílio na distribuição e reposição de alimentos, pré-preparo de saladas e frutas, higienização de utensílios e áreas. Exige residir em Cabreúva e região.",
+ date:"16/12/2026",d:"2026-12-16",
+ link:"https://employed.com.br/vagas/cabreuva/operacional/auxiliar-servicos-gerais-66/1004045/"},
+{t:"Garçom/Garçonete, Confeiteiro(a) e Recepcionista",e:"Hotel Cabreúva Resort",c:"Cabreúva",city:"Cabreúva",cat:"Garçom / eventos",catKey:"garcom",type:"CLT",
+ sal:"A combinar (fixo + bônus + PLR + auxílio saúde)",
+ desc:"Moradia para não residentes, VT, refeição no local e seguro de vida. Três funções abertas no resort.",
+ date:"09/12/2026",d:"2026-12-09",
+ link:"https://www.linkedin.com/posts/hotelcabreuvaresort_vagas-vagasdeemprego-oportunidadedeemprego-activity-7536438189578870785-iCQI"},
+{t:"Líder de Limpeza",e:"WCA Brasil",c:"Cabreúva",city:"Cabreúva",cat:"Limpeza",catKey:"limpeza",type:"CLT",
+ sal:"R$ 2.500,00",
+ desc:"Escala 5x2, 07:00–16:24, adicional de assiduidade. Exige ensino médio e experiência.",
+ date:"17/12/2026",d:"2026-12-17",
+ link:"https://www.jobbol.com.br/vaga/240196-lider-de-limpeza"},
+{t:"Oficial de Serviços Gerais (temporária) — eventos/cozinha",e:"",c:"Cabreúva",city:"Cabreúva",cat:"Serviços gerais / eventos",catKey:"servicos",type:"Temporário",
+ sal:"VA de R$ 333,00",
+ desc:"Limpeza e organização de cozinha e atendimento, higienização de utensílios, reposição de insumos e auxílio na montagem de mesas para eventos. Contrato temporário, 220h.",
+ date:"15/12/2026",d:"2026-12-15",
+ link:"https://empregandobrasil.com.br/vagas/oficial-de-servicos-gerais-cabreuva-sp/"},
+
+/* ---------- JUNDIAÍ ---------- */
+{t:"Serviços Gerais de Jardim",e:"UMANA BRASIL / Ecofabril",c:"Jundiaí (Chácara Aeroporto)",city:"Jundiaí",cat:"Roçada / jardinagem",catKey:"rocada",type:"CLT",
+ sal:"R$ 2.210,00 inicial · R$ 2.428,00 após efetivação",
+ desc:"Roçagem, poda, varrição, aplicação de defensivos, limpeza de piscina e bueiros. Seg. a sex., 07h–17h, e sáb., 07h–11h. Precisa residir em Jundiaí.",
+ date:"21/12/2026",d:"2026-12-21",
+ link:"https://employed.com.br/vagas/jundiai/operacional/servicos-gerais-de-jardim/1021679/"},
+{t:"Jardineiro",e:"Admos",c:"Jundiaí",city:"Jundiaí",cat:"Roçada / jardinagem",catKey:"rocada",type:"CLT",
+ sal:"R$ 2.600,10",
+ desc:"Plantio, poda e manutenção de jardins e áreas verdes, irrigação, adubação e controle de pragas. Seg. a sex., 06h–15h24.",
+ date:"14/12/2026",d:"2026-12-14",
+ link:"https://www.jobbol.com.br/vaga/234233-jardineiro"},
+{t:"Ajudante de Pedreiro (Manutenção Predial)",e:"",c:"Jundiaí",city:"Jundiaí",cat:"Pedreiro / ajudante",catKey:"pedreiro",type:"CLT",
+ sal:"R$ 2.195,00 inicial · R$ 2.499,00 após experiência",
+ desc:"Manutenção predial. Seg. a sex., 07h–17h.",
+ date:"21/12/2026",d:"2026-12-21",
+ link:"https://employed.com.br/vagas/jundiai/construcao/ajudante-de-pedreiro-2/1021651/"},
+{t:"Pedreiro",e:"",c:"Jundiaí (e região)",city:"Jundiaí",cat:"Pedreiro / ajudante",catKey:"pedreiro",type:"CLT",
+ sal:"R$ 2.697,00 a R$ 3.075,00",
+ desc:"Alvenaria, assentamento e acabamento. Exige ensino fundamental completo e mínimo de 2 anos de experiência.",
+ date:"14/12/2026",d:"2026-12-14",
+ link:"https://empregarmc.com.br/vagasempregos/jundiai/pedreiro-275/amp/"},
+{t:"Ajudante de Obras",e:"Jund Empregos",c:"Jundiaí",city:"Jundiaí",cat:"Pedreiro / ajudante",catKey:"pedreiro",type:"CLT",
+ sal:"R$ 2.083,40",
+ desc:"Sem experiência. Seg. a sex., 07h–17h. Aceita moradores de Várzea Paulista, Campo Limpo Paulista, Louveira, Itupeva e outras cidades.",
+ date:"18/12/2026",d:"2026-12-18",
+ link:"https://www.jobbol.com.br/vaga/240847-ajudante-de-obras"},
+{t:"Motorista (CNH B)",e:"",c:"Jundiaí (Bairro Poste / Engordadouro)",city:"Jundiaí",cat:"Motorista / entregas",catKey:"motorista",type:"CLT",
+ sal:"R$ 2.980,85",
+ desc:"Auxiliar em carga e descarga, conferir mercadorias e notas fiscais, cumprir roteiros de entrega. Seg. a sex., 07h24–17h.",
+ date:"23/12/2026",d:"2026-12-23",
+ link:"https://betavagas.com/vaga/jundiai-sp-motorista-44633c1d35"},
+{t:"Motorista de Caminhão",e:"",c:"Jundiaí",city:"Jundiaí",cat:"Motorista / entregas",catKey:"motorista",type:"CLT",
+ sal:"R$ 3.500,00 + VT ou ajuda de custo, VA, PLR e seguro de vida",
+ desc:"Transporte e entregas conforme rotas programadas.",
+ date:"21/12/2026",d:"2026-12-21",
+ link:"https://rota.odevapps.com/vagas/7b34f44c-362f-4b91-aa23-af45fe1165ed"},
+{t:"Motorista de Entrega (Categoria D)",e:"Martin Brower",c:"Jundiaí",city:"Jundiaí",cat:"Motorista / entregas",catKey:"motorista",type:"CLT",
+ sal:"Salário não divulgado",
+ desc:"Entrega de mercadorias em restaurantes, escala, com pernoite em viagens. Exige CNH D.",
+ date:"07/12/2026",d:"2026-12-07",
+ link:"https://employed.com.br/vagas/jundiai/logistica/motorista-entrega-c-jundiai/953966/"},
+{t:"Auxiliar de Limpeza",e:"Danlex Serviços (America Embalagens)",c:"Jundiaí",city:"Jundiaí",cat:"Limpeza",catKey:"limpeza",type:"CLT",
+ sal:"R$ 1.837,40 + insalubridade 20%, assiduidade R$ 315,00, PLR R$ 356,39, VA R$ 151,91 e fretado",
+ desc:"Contato: Camila (RH).",
+ date:"15/12/2026",d:"2026-12-15",phone:"(11) 99303-9794",phoneNote:"Camila (RH)",
+ link:"https://employed.com.br/vagas/jundiai/operacional/auxiliar-de-limpeza-96/992825/"},
+{t:"Auxiliar de Limpeza",e:"RHADAR Recursos Humanos",c:"Jundiaí (Medeiros)",city:"Jundiaí",cat:"Limpeza",catKey:"limpeza",type:"CLT",
+ sal:"R$ 2.519,00",
+ desc:"1º turno 05h30–14h30 ou 2º turno 13h–22h, escala 5x2. Cesta básica, PLR, fretado (sob análise), seguro de vida e refeição no local. Aceita moradores de Jundiaí, Várzea Paulista e Campo Limpo Paulista.",
+ date:"18/12/2026",d:"2026-12-18",
+ link:"https://employed.com.br/vagas/jundiai/operacional/auxiliar-de-limpeza-812/1017503/"},
+{t:"Garçom",e:"Grupo LC",c:"Jundiaí",city:"Jundiaí",cat:"Garçom / eventos",catKey:"garcom",type:"CLT",
+ sal:"R$ 2.376,00",
+ desc:"Recepcionar e acomodar clientes, anotar pedidos e servir alimentos e bebidas. Jornada das 17h às 01h20.",
+ date:"08/12/2026",d:"2026-12-08",
+ link:"https://www.jobbol.com.br/vaga/227055-garcom"},
+{t:"Aplicador(a) de Laser (Freelancer)",e:"",c:"Jundiaí (Shopping Jundiaí)",city:"Jundiaí",cat:"Outros",catKey:"outros",type:"FREELA",sub:"RPA, autônomo",
+ sal:"A combinar + ajuda de custo transporte/alimentação",
+ desc:"Aplicação de depilação a laser, avaliação técnica e agendamentos. Exige formação em Biomedicina com especialização em estética ou Tecnólogo em Cosmetologia e Estética.",
+ date:"03/12/2026",d:"2026-12-03",
+ link:"https://dametrabajo.com/aviso/aplicador-a-de-laser-freelancer-jundiai-shopping-jundiai-34588-0caa23233020ef99"},
+{t:"Assistente Administrativo / RH (acima de 40 anos)",e:"Tatiane Paulielo / Paulielo RH",c:"Jundiaí",city:"Jundiaí",cat:"Outros",catKey:"outros",type:"CLT",
+ sal:"R$ 4.000,00",
+ desc:"Rotina administrativa e de RH. Jornada 5x2, seg. a sex., 08h–17h, com vale-transporte. Aceita moradores de Jundiaí, Várzea Paulista e Campo Limpo Paulista.",
+ date:"17/12/2026",d:"2026-12-17",phone:"(11) 98679-2228",phoneNote:"WhatsApp para envio de currículo",
+ link:"https://www.linkedin.com/posts/tatiane-paulielo-246b389a_vagadeemprego-assistenteadministrativo-rh-activity-7539348857403457537-hE_T"},
+
+/* ---------- VÁRZEA PAULISTA ---------- */
+{t:"Ajudante Geral",e:"",c:"Várzea Paulista",city:"Várzea Paulista",cat:"Serviços gerais",catKey:"servicos",type:"CLT",
+ sal:"R$ 3.250,00 (R$ 2.500,00 + 30%) + alimentação no local + VT",
+ desc:"Linha de produção, seg. a sáb., 07h–17h (2 folgas na semana).",
+ date:"18/12/2026",d:"2026-12-18",
+ link:"https://employed.com.br/vagas/varzea-paulista/operacional/ajudante-geral-288/1020181/"},
+{t:"Oficial de Manutenção Civil (Alvenaria)",e:"AMA Serviços",c:"Várzea Paulista",city:"Várzea Paulista",cat:"Pedreiro / ajudante",catKey:"pedreiro",type:"CLT",
+ sal:"R$ 2.400,55 + VT, refeição no local, VA R$ 163,83 e prêmio de assiduidade R$ 100,00",
+ desc:"Seg. a sex., 07h–16h24. Av. Duque de Caxias, 2422, Jardim Santa Lucia.",
+ date:"17/12/2026",d:"2026-12-17",
+ link:"https://grupoama.pandape.infojobs.com.br/Detail/4041045"},
+{t:"Manutenção Geral (predial)",e:"",c:"Várzea Paulista",city:"Várzea Paulista",cat:"Serviços gerais",catKey:"servicos",type:"CLT",
+ sal:"A combinar",
+ desc:"Manutenções e reparos elétricos e hidráulicos, pequenos reparos civis e pinturas.",
+ date:"21/12/2026",d:"2026-12-21",
+ link:"https://fasterjobs.com.br/vaga/110746/manutencao-geral-em-varzea-paulista-sp?i=T3BPdTNrY2Uvay85OFUyOU1zbmlKZz09"},
+{t:"Ajudante Geral (Montagem/Produção)",e:"Viva Empregos",c:"Várzea Paulista",city:"Várzea Paulista",cat:"Serviços gerais",catKey:"servicos",type:"CLT",
+ sal:"Prêmio assiduidade de R$ 212,00",
+ desc:"Auxílio na montagem de estruturas e equipamentos.",
+ date:"11/12/2026",d:"2026-12-11",
+ link:"https://employed.com.br/vagas/varzea-paulista/operacional/ajudante-geral-montagem-producao-7/982140/"},
+
+/* ---------- CAMPO LIMPO PAULISTA ---------- */
+{t:"Diarista (freela via plataforma Agilpass)",e:"Agilpass",c:"Campo Limpo Paulista",city:"Campo Limpo Paulista",cat:"Diarista / limpeza",catKey:"limpeza",type:"FREELA",sub:"plataforma",
+ sal:"Você define o próprio valor e fica com 100%",
+ desc:"Cadastro de diaristas na plataforma. Horário flexível.",
+ date:"27/12/2026",d:"2026-12-27",
+ link:"https://agilpass.com/pt-br/vaga-de-emprego/campo-limpo-paulista/sp/diarista"},
+{t:"Auxiliar de Logística (sem experiência)",e:"",c:"Campo Limpo Paulista",city:"Campo Limpo Paulista",cat:"Entregas / logística",catKey:"entregas",type:"CLT",
+ sal:"Salário compatível + adicional noturno 20% + bônus",
+ desc:"Recebimento, conferência e separação de mercadorias, organização e estocagem. VT ou fretado.",
+ date:"07/12/2026",d:"2026-12-07",
+ link:"https://employed.com.br/vagas/campo-limpo-paulista/logistica/auxiliar-de-logistica-sem-experiencia-25/945026/"},
+{t:"Representante de Envios I (Auxiliar Logístico)",e:"",c:"Campo Limpo Paulista (trabalho em Cajamar)",city:"Campo Limpo Paulista",cat:"Entregas / logística",catKey:"entregas",type:"CLT",
+ sal:"R$ 2.317,00 + bônus R$ 200,00 · VA R$ 483,00",
+ desc:"Turnos 5x2. Vaga anunciada para Campo Limpo Paulista, com trabalho em Cajamar.",
+ date:"18/12/2026",d:"2026-12-18",
+ link:"https://betavagas.com/vaga/campo-limpo-paulista-sp-representante-de-envios-i-f38d81337c"},
+{t:"Auxiliar de Higiene e Limpeza — Cadastro Reserva (Edital 026/2026)",e:"Hospital de Clínicas de Campo Limpo Paulista",c:"Campo Limpo Paulista",city:"Campo Limpo Paulista",cat:"Limpeza",catKey:"limpeza",type:"Cadastro reserva",
+ sal:"",
+ desc:"Processo seletivo para cadastro reserva (validade de 6 meses), turnos diurno e noturno. Ensino fundamental completo e 6 meses de experiência comprovada.",
+ date:"03/12/2026",d:"2026-12-03",
+ link:"https://empreganet.com/vaga/sao-paulo-campo-limpo-paulista-sp-edital-cadastro-reserva-026-2026-auxiliar-de-higiene-e-limpeza-diurno-e-noturno-hospital-de-cli/"},
+{t:"Auxiliar de Serviços Gerais — Cadastro Reserva (Edital 028/2026)",e:"Hospital de Clínicas de Campo Limpo Paulista",c:"Campo Limpo Paulista",city:"Campo Limpo Paulista",cat:"Serviços gerais",catKey:"servicos",type:"Cadastro reserva",
+ sal:"",
+ desc:"Processo seletivo para cadastro reserva (validade de 6 meses). Ensino fundamental completo e 6 meses de experiência.",
+ date:"06/12/2026",d:"2026-12-06",
+ link:"https://employed.com.br/vagas/campo-limpo-paulista/outros/edital-cadastro-reserva-028-2026-auxiliar-de-servicos-gerais-hospital-de-clinicas-de-campo-limpo/917260/"},
+
+/* ---------- JUNDIAÍ (lote 2) ---------- */
+{t:"Auxiliar de Serviços Gerais com acúmulo de jardinagem",e:"Grupo Souza Lima",c:"Jundiaí",city:"Jundiaí",cat:"Serviços gerais / jardinagem",catKey:"rocada",type:"CLT",
+ sal:"R$ 1.890,24 + 20% de insalubridade + cesta básica + VR",
+ desc:"Expresso Mirassol (Rua Pietro Antonio Leo, 50, Centro). Seg. a sex., 07h–16h48.",
+ date:"17/12/2026",d:"2026-12-17",phone:"(11) 98771-1173",phoneNote:"Renata",
+ link:"https://betavagas.com/vaga/jundiai-sp-auxiliar-de-servicos-gerais-28b5cdf125"},
+{t:"Auxiliar de Serviços Gerais (Limpeza)",e:"DCAS Group (KFC)",c:"Jundiaí",city:"Jundiaí",cat:"Diarista / limpeza",catKey:"limpeza",type:"CLT",
+ sal:"R$ 1.837,40 + cesta R$ 315,00",
+ desc:"KFC, Rod. dos Bandeirantes, km 64 – Jardim das Tulipas. Horário 12h–20h, escala 5x2.",
+ date:"16/12/2026",d:"2026-12-16",phone:"(11) 5200-3351",phoneNote:"Maria Clara Alves",landline:true,
+ link:"https://www.adzuna.com.br/details/6006996675"},
+{t:"Ajudante de Limpeza",e:"Grupo LC",c:"Jundiaí",city:"Jundiaí",cat:"Diarista / limpeza",catKey:"limpeza",type:"CLT",
+ sal:"R$ 2.386,00",
+ desc:"07h–15h30, escala 5x2, sem experiência.",
+ date:"18/12/2026",d:"2026-12-18",
+ link:"https://www.jobbol.com.br/vaga/241235-ajudante-limpeza"},
+{t:"Garçom",e:"",c:"Jundiaí",city:"Jundiaí",cat:"Garçom / eventos",catKey:"garcom",type:"CLT",
+ sal:"R$ 4.000,00/mês",
+ desc:"Presencial, efetivo.",
+ date:"24/12/2026",d:"2026-12-24",
+ link:"https://www.trabalhabrasil.com.br/vagas-de-emprego-em-jundiai-sp/garcom/13837979"},
+{t:"Auxiliar de Produção (temporário)",e:"NovaRH",c:"Jundiaí",city:"Jundiaí",cat:"Serviços gerais",catKey:"servicos",type:"Temporário",
+ sal:"R$ 2.213,32 + adicional noturno de 35%",
+ desc:"3º turno, dom. a qui., 23h34–05h. Exige ensino fundamental completo.",
+ date:"dezembro/2026",d:"2026-12-02",
+ link:"https://www.linkedin.com/posts/julia-bertelle-rigo-b6b672250_oportunidades-tempor%C3%A1rias-jundia%C3%ADsp-activity-7538948772974714880-zHcO"},
+{t:"Operador de Empilhadeira (temporário)",e:"NovaRH",c:"Jundiaí",city:"Jundiaí",cat:"Serviços gerais",catKey:"servicos",type:"Temporário",
+ sal:"R$ 3.754,62",
+ desc:"Turnos 05h–14h24 ou 14h24–23h34. Exige NR11 e experiência com empilhadeira.",
+ date:"dezembro/2026",d:"2026-12-02",
+ link:"https://www.linkedin.com/posts/julia-bertelle-rigo-b6b672250_oportunidades-tempor%C3%A1rias-jundia%C3%ADsp-activity-7538948772974714880-zHcO"},
+{t:"Auxiliar Logístico",e:"Adecco",c:"Jundiaí",city:"Jundiaí",cat:"Entregas / logística",catKey:"entregas",type:"Temporário",
+ sal:"R$ 2.200,91 + VA R$ 200,00",
+ desc:"Temporário com chance de efetivação. CD Maravilhas do Lar (Jardim Ermida I).",
+ date:"dezembro/2026",d:"2026-12-02",phone:"(11) 99547-1902",phoneNote:"",
+ link:"https://www.linkedin.com/posts/julia-bertelle-rigo-b6b672250_oportunidades-tempor%C3%A1rias-jundia%C3%ADsp-activity-7538948772974714880-zHcO"},
+{t:"Conferente de Carga",e:"DPXRH",c:"Jundiaí",city:"Jundiaí",cat:"Entregas / logística",catKey:"entregas",type:"Temporário",
+ sal:"R$ 2.096,00",
+ desc:"Distrito Industrial de Jundiaí, sem experiência exigida. Fretado atende Jundiaí, Itupeva, Várzea Paulista, Campo Limpo Paulista e Louveira.",
+ date:"dezembro/2026",d:"2026-12-02",phone:"(11) 98763-4715",phoneNote:"",
+ link:"https://www.linkedin.com/posts/julia-bertelle-rigo-b6b672250_oportunidades-tempor%C3%A1rias-jundia%C3%ADsp-activity-7538948772974714880-zHcO"},
+{t:"Auxiliar de Operações",e:"NovaRH (Dexco, antiga Deca Louças)",c:"Jundiaí / Várzea Paulista / Campo Limpo Paulista",city:"Jundiaí",cat:"Serviços gerais",catKey:"servicos",type:"CLT",
+ sal:"R$ 2.520,00 + benefícios",
+ desc:"Escala 2x2x3, sem experiência exigida.",
+ date:"dezembro/2026",d:"2026-12-02",phone:"(11) 91182-1307",phoneNote:"",
+ link:"https://www.linkedin.com/posts/julia-bertelle-rigo-b6b672250_oportunidades-tempor%C3%A1rias-jundia%C3%ADsp-activity-7538948772974714880-zHcO"},
+{t:"Almoxarife",e:"",c:"Jundiaí",city:"Jundiaí",cat:"Serviços gerais",catKey:"servicos",type:"Temporário",
+ sal:"R$ 3.000,00",
+ desc:"Temporário de 3 meses para efetivação. Distrito Industrial (Av. das Indústrias, 1379). Currículo por e-mail, assunto: Almoxarife.",
+ date:"dezembro/2026",d:"2026-12-02",email:"ingrid.fernandes@expertconsultoria.com.br",
+ link:"https://www.linkedin.com/posts/julia-bertelle-rigo-b6b672250_oportunidades-tempor%C3%A1rias-jundia%C3%ADsp-activity-7538948772974714880-zHcO"},
+{t:"Auxiliar de Expedição",e:"",c:"Jundiaí",city:"Jundiaí",cat:"Serviços gerais",catKey:"servicos",type:"CLT",
+ sal:"VR, VA, convênio médico e café da manhã",
+ desc:"Embalagem e preparação de pedidos, organização de estoque, contagem e conferência. Seg. a sex., 07h–16h, Distrito Industrial.",
+ date:"dezembro/2026",d:"2026-12-02",phone:"(11) 97857-5393",phoneNote:"",
+ link:"https://www.linkedin.com/posts/julia-bertelle-rigo-b6b672250_oportunidades-tempor%C3%A1rias-jundia%C3%ADsp-activity-7538948772974714880-zHcO"},
+
+/* ---------- LOUVEIRA (lote 2) ---------- */
+{t:"Auxiliar de Logística (30 vagas)",e:"Alves & Pimentel Recrutamento e Seleção",c:"Louveira",city:"Louveira",cat:"Serviços gerais / logística",catKey:"entregas",type:"Temporário",
+ sal:"R$ 2.100,00 + bônus assiduidade R$ 320,00",
+ desc:"Escala 6x1. Carga e descarga de caminhões, montagem de paletes, separação e etiquetagem. Para moradores de Louveira, Jundiaí, Campo Limpo Paulista, Várzea Paulista e Campinas. Prazo de candidatura até 31/12/2026.",
+ date:"10/12/2026",d:"2026-12-10",phone:"(19) 98169-3887",phoneNote:"",
+ link:"https://empregacampinas.com.br/auxiliar-de-logistica-louveira-30-vagas/"}
+];
+
+var CITIES = ["Jarinu","Jundiaí","Itupeva","Louveira","Cabreúva","Várzea Paulista","Campo Limpo Paulista"];
+var state = { city:"", cat:"", type:"", q:"", freelaOnly:false, sort:"recentes" };
+
+function norm(s){ return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+function esc(s){ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+var pinSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>';
+var calSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+var extSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg>';
+var waSvg = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.25 8.24Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28Z"/></svg>';
+var mailSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
+var telSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg>';
+
+function typeBadge(j){
+  if(j.type==="FREELA") return '<span class="badge freela">Freela'+(j.sub?" · "+esc(j.sub):"")+'</span>';
+  if(j.type==="CLT") return '<span class="badge clt">CLT</span>';
+  if(j.type==="Temporário") return '<span class="badge temp">Temporário</span>';
+  return '<span class="badge reserva">Cadastro reserva</span>';
+}
+
+function cardHtml(j){
+  var digits = j.phone ? j.phone.replace(/\D/g,"") : "";
+  var waText = encodeURIComponent("Olá! Vi a vaga de " + j.t + " em " + j.city + " no Freela RMJ e tenho interesse. Ainda está aberta?");
+  var contact = "";
+  if(j.phone && j.landline){
+    contact = '<a class="btn btn-wa" href="tel:+55'+digits+'">'+telSvg+'Ligar: '+esc(j.phone)+'</a>'
+      + (j.phoneNote ? '<p class="phone-note">'+esc(j.phoneNote)+'</p>' : '');
+  } else if(j.phone){
+    contact = '<a class="btn btn-wa" href="https://wa.me/55'+digits+'?text='+waText+'" target="_blank" rel="noopener noreferrer">'+waSvg+'WhatsApp: '+esc(j.phone)+'</a>'
+      + (j.phoneNote ? '<p class="phone-note">'+esc(j.phoneNote)+'</p>' : '');
+  } else if(j.email){
+    contact = '<a class="btn btn-mail" href="mailto:'+esc(j.email)+'?subject='+encodeURIComponent("Almoxarife")+'">'+mailSvg+'Enviar currículo por e-mail</a>'
+      + '<p class="phone-note">'+esc(j.email)+'</p>';
+  } else {
+    contact = '<p class="via-link">Candidatura pelo link da vaga original</p>';
+  }
+  return '<article class="card'+(j.type==="FREELA"?" is-freela":"")+'">'
+    + '<div class="badges">'+typeBadge(j)+'<span class="badge cat">'+esc(j.cat)+'</span></div>'
+    + '<h3>'+esc(j.t)+'</h3>'
+    + (j.e ? '<p class="company">'+esc(j.e)+'</p>' : '')
+    + '<div class="meta"><span class="city">'+pinSvg+esc(j.c)+'</span><span>'+calSvg+'Postada em '+esc(j.date)+'</span></div>'
+    + (j.sal ? '<p class="salary" style="margin:0">'+esc(j.sal)+'</p>' : '')
+    + '<p class="desc">'+esc(j.desc)+'</p>'
+    + '<div class="actions">'
+    + '<a class="btn btn-original" href="'+esc(j.link)+'" target="_blank" rel="noopener noreferrer">Ver vaga original'+extSvg+'</a>'
+    + contact
+    + '</div></article>';
+}
+
+function filtered(){
+  var q = norm(state.q);
+  var list = JOBS.filter(function(j){
+    if(state.city && j.city!==state.city) return false;
+    if(state.cat && j.catKey!==state.cat) return false;
+    if(state.type && j.type!==state.type) return false;
+    if(state.freelaOnly && j.type!=="FREELA") return false;
+    if(q){
+      var hay = norm(j.t+" "+j.e+" "+j.c+" "+j.cat+" "+j.type+" "+j.desc+" "+j.sal);
+      var words = q.split(/\s+/);
+      for(var i=0;i<words.length;i++){ if(hay.indexOf(words[i])===-1) return false; }
+    }
+    return true;
+  });
+  list.sort(function(a,b){
+    if(state.sort==="cidade"){
+      var c = a.city.localeCompare(b.city,"pt-BR");
+      return c!==0 ? c : (a.d<b.d?1:-1);
+    }
+    if(state.sort==="freela"){
+      var f = (a.type==="FREELA"?0:1)-(b.type==="FREELA"?0:1);
+      return f!==0 ? f : (a.d<b.d?1:-1);
+    }
+    return a.d<b.d?1:(a.d>b.d?-1:0);
+  });
+  return list;
+}
+
+function render(){
+  var list = filtered();
+  var grid = document.getElementById("grid");
+  grid.innerHTML = list.map(cardHtml).join("");
+  document.getElementById("empty").hidden = list.length>0;
+  grid.style.display = list.length ? "" : "none";
+  var title = state.freelaOnly ? "Freelas e diárias" : (state.city ? "Vagas em "+state.city : "Todas as vagas");
+  document.getElementById("resultTitle").textContent = title;
+  document.getElementById("resultCount").textContent =
+    list.length===1 ? "1 vaga encontrada" : list.length+" vagas encontradas";
+}
+
+/* chips de cidade */
+(function(){
+  var box = document.getElementById("cityChips");
+  function chip(label, value, count){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip";
+    b.setAttribute("aria-pressed", value==="" ? "true" : "false");
+    b.dataset.city = value;
+    b.innerHTML = esc(label)+' <span class="n">'+count+'</span>';
+    b.addEventListener("click", function(){
+      state.city = value;
+      var all = box.querySelectorAll(".chip");
+      for(var i=0;i<all.length;i++) all[i].setAttribute("aria-pressed", all[i]===b ? "true" : "false");
+      render();
+    });
+    box.appendChild(b);
+  }
+  chip("Todas as cidades","",JOBS.length);
+  CITIES.forEach(function(c){
+    chip(c,c,JOBS.filter(function(j){return j.city===c;}).length);
+  });
+})();
+
+document.getElementById("busca").addEventListener("input", function(e){ state.q = e.target.value; render(); });
+document.getElementById("catSelect").addEventListener("change", function(e){ state.cat = e.target.value; render(); });
+document.getElementById("typeSelect").addEventListener("change", function(e){ state.type = e.target.value; render(); });
+document.getElementById("sortSelect").addEventListener("change", function(e){ state.sort = e.target.value; render(); });
+document.getElementById("freelaToggle").addEventListener("click", function(){
+  state.freelaOnly = !state.freelaOnly;
+  this.setAttribute("aria-pressed", state.freelaOnly ? "true" : "false");
+  render();
+});
+document.getElementById("clearFilters").addEventListener("click", function(){
+  state = { city:"", cat:"", type:"", q:"", freelaOnly:false, sort:"recentes" };
+  document.getElementById("busca").value = "";
+  document.getElementById("catSelect").value = "";
+  document.getElementById("typeSelect").value = "";
+  document.getElementById("sortSelect").value = "recentes";
+  document.getElementById("freelaToggle").setAttribute("aria-pressed","false");
+  var chips = document.querySelectorAll("#cityChips .chip");
+  for(var i=0;i<chips.length;i++) chips[i].setAttribute("aria-pressed", chips[i].dataset.city==="" ? "true" : "false");
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
